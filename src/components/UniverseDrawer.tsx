@@ -83,9 +83,6 @@ export function UniverseDrawer() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const [ribbon, setRibbon] = useState({ top: 0, height: 0, visible: false });
-  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const listRef = useRef<HTMLDivElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
 
   const clearCloseTimer = () => {
@@ -147,28 +144,6 @@ export function UniverseDrawer() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
-
-  // Track vertical gold energy ribbon to hovered row
-  useEffect(() => {
-    if (!open || hoveredIdx === null) {
-      setRibbon((r) => ({ ...r, visible: false }));
-      return;
-    }
-    const row = rowRefs.current[hoveredIdx];
-    const list = listRef.current;
-    if (!row || !list) return;
-    const syncRibbon = () => {
-      setRibbon({
-        top: row.offsetTop,
-        height: row.offsetHeight,
-        visible: true,
-      });
-    };
-    syncRibbon();
-    const ro = new ResizeObserver(syncRibbon);
-    ro.observe(row);
-    return () => ro.disconnect();
-  }, [hoveredIdx, open]);
 
   useEffect(() => () => clearCloseTimer(), []);
 
@@ -238,22 +213,9 @@ export function UniverseDrawer() {
 
         {/* Numbered Display-Type Program Rows */}
         <div
-          ref={listRef}
           onMouseLeave={() => setHoveredIdx(null)}
           className="relative z-10 my-auto py-6"
         >
-          {/* Floating Gold Orb Ribbon along left rail */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-0 w-[2px] rounded-full bg-gradient-to-b from-[#ffe082] via-[#efaa1f] to-[#9e6508] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            style={{
-              top: ribbon.top,
-              height: ribbon.height,
-              opacity: ribbon.visible ? 1 : 0,
-              boxShadow: "0 0 18px rgba(239, 170, 31, 0.85)",
-            }}
-          />
-
           <div className="divide-y divide-white/[0.08]">
             {ECOSYSTEM_PROGRAMS.map((program, idx) => {
               const isHovered = hoveredIdx === idx;
@@ -271,9 +233,6 @@ export function UniverseDrawer() {
               return (
                 <div
                   key={program.index}
-                  ref={(el) => {
-                    rowRefs.current[idx] = el;
-                  }}
                   onMouseEnter={() => {
                     if (hoveredIdx !== idx) {
                       sound.playClick();
@@ -283,6 +242,17 @@ export function UniverseDrawer() {
                   className="group relative pl-5 pr-3 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{ opacity: isDimmed ? 0.22 : 1 }}
                 >
+                  {/* Left Gold Vertical Bar (pixel-locked to this row's height) */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] origin-top rounded-full bg-gradient-to-b from-[#ffe082] via-[#efaa1f] to-[#9e6508] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isHovered ? "scale-y-100 opacity-100" : "scale-y-0 opacity-0"
+                    }`}
+                    style={{
+                      boxShadow: "0 0 18px rgba(239, 170, 31, 0.85)",
+                    }}
+                  />
+
                   {/* Gold Hover Wipe Background */}
                   <div
                     aria-hidden="true"
