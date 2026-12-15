@@ -48,7 +48,7 @@ export default function ContactPage() {
         {/* Stacked & Centered Layout: Direct Message on Top, Wider Headquarters Below */}
         <div className="mt-10 flex flex-col items-center gap-8">
           {/* Top: Direct Message Form (Centered) */}
-          <div className="w-full max-w-3xl rounded-3xl p-7 apple-glass md:p-10">
+          <div className="w-full max-w-5xl rounded-3xl p-7 apple-glass md:p-10">
             {submitted ? (
               <div className="flex h-full flex-col items-center justify-center py-16 text-center">
                 <CheckCircle2 className="h-14 w-14 text-[#efaa1f]" />
