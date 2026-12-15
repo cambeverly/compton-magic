@@ -1,0 +1,598 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0c0c0b;
+  --color-ink-2: #151513;
+  --color-ink-3: #1e1d1a;
+  --color-bone: #ede8dd;
+  --color-gold-core: #ffe082;
+  --color-gold: #efaa1f;
+  --color-gold-deep: #9e6508;
+
+  --font-display: var(--font-display-face), sans-serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-mono: var(--font-fragment), monospace;
+
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gate: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    background-color: #0c0c0b;
+    color: #ede8dd;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0c0c0b;
+    color: #ede8dd;
+    font-family: var(--font-instrument), system-ui, sans-serif;
+    overflow-x: clip;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input,
+  textarea,
+  select {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-drag: none;
+  }
+
+  ::selection {
+    background: rgba(239, 170, 31, 0.9);
+    color: #0c0c0b;
+  }
+}
+
+/* Display typography */
+.font-display-caps {
+  font-family: var(--font-display-face), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  font-weight: 400;
+  font-synthesis-weight: none;
+}
+
+.meta {
+  font-family: var(--font-fragment), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.text-outline-bone {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(237, 232, 221, 0.65);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(120deg, #ffe082 0%, #efaa1f 52%, #b8760b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Expensive burnished champagne-gold metallic foil for hero title cards */
+@keyframes foil-sheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-champagne-foil {
+  background: linear-gradient(
+    112deg,
+    #b68938 0%,
+    #f6e3b4 22%,
+    #fff9e8 36%,
+    #d6a952 54%,
+    #9f7224 72%,
+    #f3dca3 88%,
+    #c5953d 100%
+  );
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 14px 36px rgba(0, 0, 0, 0.78))
+    drop-shadow(0 1px 0 rgba(255, 248, 224, 0.16));
+  animation: foil-sheen 14s ease-in-out infinite;
+}
+
+.text-platinum-etched {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f2ece0 48%,
+    #b7b0a2 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.72));
+}
+
+/* Clear Apple Liquid Glass — soft white edges, never sharp colored outlines */
+.apple-glass {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 55%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.crystal-glider {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 240, 195, 0.24) 0%,
+    rgba(239, 170, 31, 0.14) 42%,
+    rgba(239, 170, 31, 0.06) 68%,
+    rgba(255, 224, 130, 0.24) 100%
+  );
+  border: 1px solid rgba(255, 224, 130, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 204, 0.78),
+    inset 1px 0 0 rgba(255, 224, 130, 0.28),
+    inset 0 -1px 1px rgba(239, 170, 31, 0.48),
+    inset 0 0 14px rgba(239, 170, 31, 0.12),
+    0 6px 20px rgba(0, 0, 0, 0.28),
+    0 0 16px rgba(239, 170, 31, 0.14);
+  backdrop-filter: blur(14px) saturate(200%) brightness(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(200%) brightness(1.12);
+}
+
+.crystal-glider-hover {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 232, 165, 0.34) 0%,
+    rgba(239, 170, 31, 0.24) 44%,
+    rgba(158, 101, 8, 0.14) 70%,
+    rgba(255, 224, 130, 0.36) 100%
+  );
+  border-color: rgba(239, 170, 31, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 204, 0.9),
+    inset 1px 0 0 rgba(255, 224, 130, 0.4),
+    inset 0 -1px 2px rgba(239, 170, 31, 0.7),
+    inset 0 0 18px rgba(239, 170, 31, 0.22),
+    0 6px 22px rgba(0, 0, 0, 0.32),
+    0 0 22px rgba(239, 170, 31, 0.28);
+}
+
+.smoked-glass {
+  background: linear-gradient(
+    155deg,
+    rgba(10, 10, 9, 0.9) 0%,
+    rgba(8, 8, 7, 0.94) 55%,
+    rgba(12, 11, 9, 0.96) 100%
+  );
+  backdrop-filter: blur(26px) saturate(165%) brightness(0.72);
+  -webkit-backdrop-filter: blur(26px) saturate(165%) brightness(0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Signature gallery hover-dim (non-hovered cards dim dramatically to ~12%) */
+.dim-gallery:hover .dim-item:not(:hover) {
+  opacity: 0.14;
+  transform: scale(0.985);
+}
+
+.dim-item {
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease;
+}
+
+/* Subtle film grain */
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 2%); }
+  40% { transform: translate(2%, -1%); }
+  60% { transform: translate(-1%, -2%); }
+  80% { transform: translate(1%, 2%); }
+}
+
+.film-grain {
+  background-image: radial-gradient(rgba(237, 232, 221, 0.12) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+  animation: grain-shift 1.2s steps(6) infinite;
+}
+
+/* Glass glimmer sweep */
+@keyframes glass-glimmer {
+  0%, 72%, 100% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  96% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.glimmer-sweep {
+  animation: glass-glimmer 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Marquee */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Edge-faded marquee mask */
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 9%,
+    black 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 9%,
+    black 91%,
+    transparent 100%
+  );
+}
+
+/* =========================================================
+   TACTILE PAGE BACKGROUND TEXTURES
+   ========================================================= */
+
+/* Subtle editorial halftone dot screen directly over sizzle video */
+.hero-video-halftone {
+  background-image:
+    radial-gradient(circle, rgba(12, 12, 11, 0.55) 1.25px, transparent 1.45px),
+    radial-gradient(circle, rgba(239, 170, 31, 0.14) 0.75px, transparent 1px);
+  background-size: 6px 6px, 12px 12px;
+  background-position: 0 0, 3px 3px;
+}
+
+/* Crisp matte concrete / archival paper SVG fractal noise (visible on dark & light) */
+.texture-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Visible hardwood plank & court line geometry */
+.texture-court-lines {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(237, 232, 221, 0.065) 0px,
+      rgba(237, 232, 221, 0.065) 1px,
+      transparent 1px,
+      transparent 52px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(239, 170, 31, 0.055) 0px,
+      rgba(239, 170, 31, 0.055) 1px,
+      transparent 1px,
+      transparent 156px
+    );
+}
+
+/* Archival print halftone dot matrix */
+.texture-halftone {
+  background-image: radial-gradient(
+    rgba(237, 232, 221, 0.16) 1.15px,
+    transparent 1.25px
+  );
+  background-size: 11px 11px;
+}
+
+/* Light-surface editorial halftone dot texture */
+.texture-halftone-dark {
+  background-image: radial-gradient(
+    rgba(12, 12, 11, 0.12) 1.1px,
+    transparent 1.25px
+  );
+  background-size: 10px 10px;
+}
+
+/* Magic Lab architectural blueprint grid */
+.texture-blueprint {
+  background-image:
+    linear-gradient(rgba(239, 170, 31, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 170, 31, 0.11) 1px, transparent 1px),
+    linear-gradient(rgba(237, 232, 221, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 232, 221, 0.05) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+/* Athletic jersey micro-perforated diagonal mesh */
+.texture-mesh {
+  background-image:
+    radial-gradient(rgba(237, 232, 221, 0.16) 1.15px, transparent 1.35px),
+    radial-gradient(rgba(239, 170, 31, 0.11) 1.15px, transparent 1.35px);
+  background-size: 10px 10px;
+  background-position: 0 0, 5px 5px;
+}
+
+/* Tactile woven canvas crosshatch */
+.texture-canvas {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(237, 232, 221, 0.065) 0px,
+      rgba(237, 232, 221, 0.065) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(239, 170, 31, 0.05) 0px,
+      rgba(239, 170, 31, 0.05) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+}
+
+/* Cinema screening room micro-scanlines */
+.texture-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(237, 232, 221, 0.075) 0px,
+    rgba(237, 232, 221, 0.075) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Brushed metallic hairline weave */
+.texture-brushed {
+  background-image:
+    repeating-linear-gradient(
+      -28deg,
+      rgba(237, 232, 221, 0.07) 0px,
+      rgba(237, 232, 221, 0.07) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      62deg,
+      rgba(239, 170, 31, 0.055) 0px,
+      rgba(239, 170, 31, 0.055) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+/* Ken Burns slow cinema drift */
+@keyframes ken-burns {
+  0% { transform: scale(1.02) translate3d(0, 0, 0); }
+  50% { transform: scale(1.09) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1.02) translate3d(0, 0, 0); }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 22s ease-in-out infinite;
+}
+
+/* Gritty distressed asphalt / vintage screen-print grain texture for lettering */
+.grit-lettering-texture {
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='5' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 0.15 0.55 1'/%3E%3CfeFuncG type='discrete' tableValues='0 0.15 0.55 1'/%3E%3CfeFuncB type='discrete' tableValues='0 0.15 0.55 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("/images/textures/camo-2.jpg");
+  background-size: 160px 160px, 140% auto;
+  background-position: center, center;
+  background-blend-mode: multiply;
+}
+
+/* Masculine liquid molten-gold & steel celestial flow inside Brotherhood lettering */
+@keyframes celestial-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.celestial-lettering-fill {
+  background: linear-gradient(
+    118deg,
+    #9e6508 0%,
+    #efaa1f 20%,
+    #fff4cc 36%,
+    #8fa6c2 52%,
+    #d6d3cb 66%,
+    #efaa1f 82%,
+    #7a4a05 100%
+  );
+  background-size: 300% 300%;
+  animation: celestial-flow 16s ease-in-out infinite;
+}
+
+@keyframes celestial-orbit {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.025); }
+  100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+}
+
+.animate-celestial-orbit {
+  animation: celestial-orbit 32s linear infinite;
+}
+
+/* 3D Foil Tilt interactive logo (matched to bev.studio/work/web LoftHeadline) */
+.brotherhood-foil {
+  display: grid;
+  pointer-events: none;
+  user-select: none;
+}
+
+.brotherhood-foil-base,
+.brotherhood-foil-glint {
+  grid-area: 1 / 1;
+  perspective: 840px;
+}
+
+.brotherhood-foil-base {
+  opacity: var(--fade, 1);
+}
+
+.brotherhood-foil-glint {
+  margin: -64px;
+  padding: 64px;
+  mix-blend-mode: color-dodge;
+  opacity: var(--reflection, 0);
+  --edge: rgb(0 0 0 / var(--edge-alpha, 0.04));
+  -webkit-mask-image: linear-gradient(
+    114deg,
+    var(--edge) calc(var(--spot, 50%) - 14%),
+    rgb(0 0 0 / 0.35) calc(var(--spot, 50%) - 5%),
+    black var(--spot, 50%),
+    rgb(0 0 0 / 0.35) calc(var(--spot, 50%) + 5%),
+    var(--edge) calc(var(--spot, 50%) + 14%)
+  );
+  mask-image: linear-gradient(
+    114deg,
+    var(--edge) calc(var(--spot, 50%) - 14%),
+    rgb(0 0 0 / 0.35) calc(var(--spot, 50%) - 5%),
+    black var(--spot, 50%),
+    rgb(0 0 0 / 0.35) calc(var(--spot, 50%) + 5%),
+    var(--edge) calc(var(--spot, 50%) + 14%)
+  );
+}
+
+.brotherhood-foil-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  transform-style: preserve-3d;
+  transform: var(--pose, none);
+  will-change: transform;
+}
+
+.brotherhood-foil-tint {
+  background-image: linear-gradient(
+    114deg,
+    #5e3806 0%,
+    #b87616 28%,
+    #fff1c2 50%,
+    #c8841a 72%,
+    #5e3806 100%
+  );
+  background-size: 200% 200%;
+  background-position: var(--spot, 50%) 50%;
+}
+
+/* Custom Compton Magic Gold-Star Ring Cursor (desktop fine pointers only) */
+html.cm-custom-cursor,
+html.cm-custom-cursor * {
+  cursor: none !important;
+}
+
+html.cm-custom-cursor input,
+html.cm-custom-cursor textarea,
+html.cm-custom-cursor select,
+html.cm-custom-cursor [contenteditable] {
+  cursor: text !important;
+}
+
+.cm-cursor-ring {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1.75px solid #e5a224;
+  background: rgba(15, 15, 14, 0.78);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition:
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    opacity 160ms ease;
+  will-change: transform;
+}
+
+.cm-cursor-ring[data-hover="true"] {
+  width: 42px;
+  height: 42px;
+  border-color: #f6c453;
+  background: rgba(15, 15, 14, 0.42);
+}
+
+.cm-cursor-ring[data-press="true"] {
+  width: 23px;
+  height: 23px;
+  background: rgba(229, 162, 36, 0.18);
+}
+
+.cm-cursor-star {
+  color: #e5a224;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.65));
+  transition:
+    color 200ms ease,
+    opacity 160ms ease;
+  will-change: transform;
+}
+
+.cm-cursor-star-svg {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cm-cursor-star[data-hover="true"] {
+  color: #ffe082;
+}
+
+.cm-cursor-star[data-hover="true"] .cm-cursor-star-svg {
+  transform: scale(1.16) rotate(36deg);
+}
+
+.cm-cursor-star[data-press="true"] .cm-cursor-star-svg {
+  transform: scale(0.82) rotate(18deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .glimmer-sweep,
+  .animate-marquee,
+  .animate-ken-burns,
+  .celestial-lettering-fill,
+  .animate-celestial-orbit,
+  .text-champagne-foil {
+    animation: none !important;
+  }
+  .dim-gallery:hover .dim-item:not(:hover) {
+    opacity: 0.45;
+    transform: none;
+  }
+}
