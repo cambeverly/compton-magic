@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { TransitionLink } from "@/components/TransitionProvider";
+import { DrawerCrestEdge } from "@/components/DrawerCrestEdge";
 import { VOLLEYBALL_URL } from "@/data/content";
 import { sound } from "@/lib/sound";
 
@@ -169,19 +170,24 @@ export function UniverseDrawer() {
         aria-label="Compton Magic Ecosystem"
         onMouseEnter={clearCloseTimer}
         onMouseLeave={scheduleClose}
-        className={`fixed top-0 right-0 bottom-0 z-[70] flex w-full max-w-[540px] flex-col justify-between overflow-y-auto smoked-glass border-y-0 border-r-0 border-l border-white/15 px-7 py-8 shadow-[-30px_0_90px_rgba(0,0,0,0.75)] transition-transform duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:px-10 md:py-10 ${
+        className={`fixed top-0 right-0 bottom-0 z-[70] flex w-full max-w-[584px] flex-row overflow-hidden shadow-[-30px_0_90px_rgba(0,0,0,0.8)] transition-transform duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        {/* Subtle ambient gold rim glow inside drawer */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 40% at 100% 10%, rgba(239,170,31,0.11) 0%, transparent 65%), radial-gradient(ellipse 60% 35% at 0% 90%, rgba(239,170,31,0.06) 0%, transparent 65%)",
-          }}
-        />
+        {/* Left-Side Crest Values Edge Rail (EQUALITY · PEACE · CHANGE · JUSTICE) */}
+        <DrawerCrestEdge active={open} />
+
+        {/* Drawer Content Panel */}
+        <div className="relative flex min-w-0 flex-1 flex-col justify-between overflow-y-auto smoked-glass !border-0 px-6 py-8 md:px-10 md:py-10">
+          {/* Subtle ambient gold rim glow inside drawer */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 70% 40% at 100% 10%, rgba(239,170,31,0.11) 0%, transparent 65%), radial-gradient(ellipse 60% 35% at 0% 90%, rgba(239,170,31,0.06) 0%, transparent 65%)",
+            }}
+          />
 
         {/* Drawer Top Bar */}
         <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-5">
@@ -367,6 +373,7 @@ export function UniverseDrawer() {
         <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-5 font-mono text-[9.5px] tracking-[0.18em] text-[#ede8dd]/45 uppercase">
           <span>COMPTON MAGIC · EST. 1993</span>
           <span>5 PROGRAMS</span>
+        </div>
         </div>
       </aside>
     </>

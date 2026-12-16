@@ -66,7 +66,7 @@ export function PageTexture() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(239,170,31,0.12) 0%, transparent 65%), radial-gradient(ellipse 55% 45% at 88% 85%, rgba(214,40,40,0.1) 0%, transparent 70%)",
+                "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,224,130,0.12) 0%, transparent 65%), radial-gradient(ellipse 55% 45% at 88% 85%, rgba(158,101,8,0.16) 0%, transparent 70%)",
             }}
           />
         </>
@@ -83,7 +83,7 @@ export function PageTexture() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 70% 55% at 50% 25%, rgba(239,170,31,0.12) 0%, transparent 68%), radial-gradient(circle at 15% 85%, rgba(214,40,40,0.1) 0%, transparent 55%)",
+                "radial-gradient(ellipse 70% 55% at 50% 25%, rgba(255,224,130,0.12) 0%, transparent 68%), radial-gradient(circle at 15% 85%, rgba(158,101,8,0.16) 0%, transparent 55%)",
             }}
           />
         </>
@@ -216,7 +216,7 @@ export function PageTexture() {
           strokeWidth="0.75"
           strokeDasharray="6 8"
         />
-        <circle cx="300" cy="300" r="95" stroke="#d62828" strokeWidth="1" />
+        <circle cx="300" cy="300" r="95" stroke="#ffe082" strokeWidth="1" />
         <line x1="20" y1="300" x2="580" y2="300" stroke="#ede8dd" strokeWidth="0.75" />
         <line x1="300" y1="20" x2="300" y2="580" stroke="#ede8dd" strokeWidth="0.75" />
       </svg>

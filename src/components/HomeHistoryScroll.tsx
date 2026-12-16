@@ -17,42 +17,42 @@ interface EraTheme {
 
 const ERA_THEMES: EraTheme[] = [
   {
-    // 1993 — Obsidian + Championship Gold
+    // 1993 — Obsidian + Layered Champagne-to-Deep Gold
     bg: "#0d0c0a",
     cardBg: "#12100d",
-    glow: "radial-gradient(ellipse 60% 55% at 72% 46%, rgba(239,170,31,0.22) 0%, transparent 70%)",
+    glow: "radial-gradient(ellipse 62% 55% at 72% 44%, rgba(255,224,130,0.18) 0%, rgba(239,170,31,0.12) 42%, transparent 72%), radial-gradient(ellipse 50% 45% at 18% 82%, rgba(158,101,8,0.18) 0%, transparent 68%)",
     accent: "#efaa1f",
     light: false,
   },
   {
-    // 2002 — Compton Crimson + Red/Gold
-    bg: "#240a0c",
-    cardBg: "#2b0c0f",
-    glow: "radial-gradient(ellipse 65% 55% at 70% 42%, rgba(214,40,40,0.34) 0%, transparent 70%)",
-    accent: "#ef4444",
-    light: false,
+    // 2002 — Crisp Studio White + Burnished Gold (Light Separation)
+    bg: "#f6f5f2",
+    cardBg: "#fcfbf8",
+    glow: "radial-gradient(ellipse 68% 55% at 72% 38%, rgba(239,170,31,0.18) 0%, rgba(255,224,130,0.12) 45%, transparent 72%)",
+    accent: "#b8760b",
+    light: true,
   },
   {
     // 2018 — Championship Bronze-Gold
-    bg: "#211605",
-    cardBg: "#281b07",
-    glow: "radial-gradient(ellipse 65% 55% at 68% 50%, rgba(245,184,46,0.3) 0%, transparent 70%)",
+    bg: "#1d1405",
+    cardBg: "#241907",
+    glow: "radial-gradient(ellipse 65% 55% at 68% 48%, rgba(255,224,130,0.24) 0%, rgba(239,170,31,0.16) 44%, transparent 72%), radial-gradient(ellipse 52% 46% at 18% 85%, rgba(158,101,8,0.22) 0%, transparent 68%)",
     accent: "#ffca3a",
     light: false,
   },
   {
-    // 2020 → — Warm Chalk Bone (High-Contrast Light Shift)
+    // 2020 → — Warm Chalk Bone (High-Contrast Light Shift + Gold)
     bg: "#f0e9da",
     cardBg: "#f5efe2",
-    glow: "radial-gradient(ellipse 60% 50% at 75% 30%, rgba(239,170,31,0.26) 0%, transparent 70%)",
-    accent: "#c81e25",
+    glow: "radial-gradient(ellipse 60% 50% at 75% 30%, rgba(239,170,31,0.24) 0%, rgba(255,224,130,0.12) 45%, transparent 72%)",
+    accent: "#b8760b",
     light: true,
   },
   {
-    // 2021–26' — Arena Midnight + Gold/Crimson
+    // 2021–26' — Arena Midnight + Champagne-to-Deep Gold Gradient
     bg: "#0e1116",
     cardBg: "#12161d",
-    glow: "radial-gradient(ellipse 65% 55% at 72% 48%, rgba(239,170,31,0.22) 0%, rgba(214,40,40,0.12) 45%, transparent 72%)",
+    glow: "radial-gradient(ellipse 65% 55% at 72% 46%, rgba(255,224,130,0.18) 0%, rgba(239,170,31,0.12) 42%, transparent 72%), radial-gradient(ellipse 52% 45% at 22% 84%, rgba(158,101,8,0.2) 0%, transparent 70%)",
     accent: "#efaa1f",
     light: false,
   },
@@ -434,7 +434,7 @@ export function HomeHistoryScroll() {
               href="/history"
               className={`inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] uppercase transition-colors ${
                 isLight
-                  ? "text-[#0c0c0b] hover:text-[#c81e25]"
+                  ? "text-[#0c0c0b] hover:text-[#b8760b]"
                   : "text-[#ffe082] hover:text-white"
               }`}
             >
@@ -544,7 +544,7 @@ export function HomeHistoryScroll() {
                         <p
                           className="font-display-caps inline-flex items-center gap-3 text-[clamp(3.2rem,6vw,5.6rem)] leading-[0.88]"
                           style={{
-                            color: itemLight ? "#c81e25" : itemTheme.accent,
+                            color: itemTheme.accent,
                           }}
                         >
                           <span>{item.era}</span>
@@ -601,7 +601,7 @@ export function HomeHistoryScroll() {
                           href="/history"
                           className={`group inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 font-mono text-[11px] font-semibold tracking-[0.16em] uppercase transition-all duration-300 ${
                             itemLight
-                              ? "bg-[#0c0c0b] text-[#f2ece0] hover:bg-[#c81e25]"
+                              ? "bg-[#0c0c0b] text-[#f2ece0] hover:bg-[#efaa1f] hover:text-[#0c0c0b]"
                               : "bg-[#efaa1f] text-[#0c0c0b] hover:bg-[#ffe082]"
                           }`}
                         >
@@ -683,12 +683,22 @@ export function HomeHistoryScroll() {
                               : "border-white/15"
                           }`}
                         >
-                          <div className="relative aspect-[16/9] w-full overflow-hidden">
+                          <div
+                            className={`relative aspect-[16/9] w-full overflow-hidden ${
+                              item.secondaryImage.includes("stage-champs")
+                                ? "bg-black"
+                                : ""
+                            }`}
+                          >
                             <img
                               src={item.secondaryImage}
                               alt={`${item.title} archival detail`}
                               draggable={false}
-                              className="h-full w-full object-cover"
+                              className={`h-full w-full ${
+                                item.secondaryImage.includes("stage-champs")
+                                  ? "object-contain"
+                                  : "object-cover"
+                              }`}
                             />
                           </div>
                         </div>
@@ -711,7 +721,7 @@ export function HomeHistoryScroll() {
         >
           <div
             ref={progressBarRef}
-            className="h-full w-full origin-left bg-gradient-to-r from-[#efaa1f] via-[#d62828] to-[#ffe082]"
+            className="h-full w-full origin-left bg-gradient-to-r from-[#9e6508] via-[#efaa1f] to-[#ffe082]"
             style={{ transform: "scaleX(0.04)" }}
           />
         </div>

@@ -6,23 +6,100 @@ import { ArrowUpRight, Menu } from "lucide-react";
 import { NAV_ITEMS, VOLLEYBALL_URL } from "@/data/content";
 import { TransitionLink } from "@/components/TransitionProvider";
 import { ChromeCrest } from "@/components/ChromeCrest";
+import { DrawerCrestEdge } from "@/components/DrawerCrestEdge";
 import { sound } from "@/lib/sound";
 
 const TOP_NAV_ITEMS = NAV_ITEMS.filter((item) => item.href !== "/partners");
+
+const BUBBLE_PAD = 12;
+const BUBBLE_MAX_BULGE = 4.5;
+const BUBBLE_SIGMA = 26;
+
+function buildBulgedPillPath(
+  w: number,
+  h: number,
+  amp: number,
+  cx: number,
+  hw: number
+): string {
+  if (w <= 2 || h <= 2) return "";
+  const r = (h - 1) / 2;
+  const xL = 0.5 + r;
+  const xR = w - 0.5 - r;
+  const yC = h / 2;
+  const halfSpan = Math.max(8, hw * 0.55);
+  const invTwoSigmaSq = 1 / (2 * BUBBLE_SIGMA * BUBBLE_SIGMA);
+
+  const pts: string[] = [];
+  const pushPoint = (px: number, py: number, nx: number, ny: number) => {
+    let x = px + BUBBLE_PAD;
+    let y = py + BUBBLE_PAD;
+    if (amp > 0.0005) {
+      const dx = Math.max(0, Math.abs(px - cx) - halfSpan);
+      const weight = Math.exp(-dx * dx * invTwoSigmaSq);
+      const d = amp * BUBBLE_MAX_BULGE * weight;
+      x += nx * d;
+      y += ny * d;
+    }
+    pts.push(`${x.toFixed(2)},${y.toFixed(2)}`);
+  };
+
+  const straightSteps = 56;
+  const arcSteps = 20;
+
+  // Top edge (left to right)
+  for (let i = 0; i <= straightSteps; i++) {
+    const t = i / straightSteps;
+    pushPoint(xL + t * (xR - xL), 0.5, 0, -1);
+  }
+  // Right semicircle (top to bottom)
+  for (let i = 1; i <= arcSteps; i++) {
+    const angle = -Math.PI / 2 + (i / arcSteps) * Math.PI;
+    const nx = Math.cos(angle);
+    const ny = Math.sin(angle);
+    pushPoint(xR + r * nx, yC + r * ny, nx, ny);
+  }
+  // Bottom edge (right to left)
+  for (let i = 1; i <= straightSteps; i++) {
+    const t = i / straightSteps;
+    pushPoint(xR - t * (xR - xL), h - 0.5, 0, 1);
+  }
+  // Left semicircle (bottom to top)
+  for (let i = 1; i < arcSteps; i++) {
+    const angle = Math.PI / 2 + (i / arcSteps) * Math.PI;
+    const nx = Math.cos(angle);
+    const ny = Math.sin(angle);
+    pushPoint(xL + r * nx, yC + r * ny, nx, ny);
+  }
+
+  return `M${pts[0]}L${pts.slice(1).join("L")}Z`;
+}
 
 export function GlassNav() {
   const pathname = usePathname();
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [glider, setGlider] = useState({ left: 0, width: 0, visible: false });
+  const [barSize, setBarSize] = useState({ w: 0, h: 0 });
   const [drawerOpen, setDrawerOpen] = useState(false);
   const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const barRef = useRef<HTMLDivElement | null>(null);
+  const shellRef = useRef<HTMLDivElement | null>(null);
+  const borderPathRef = useRef<SVGPathElement | null>(null);
   const sheenRef = useRef<HTMLDivElement | null>(null);
+  const prevHoveredRef = useRef<number | null>(null);
+  const bubbleAnimRef = useRef({
+    amp: 0,
+    velAmp: 0,
+    cx: 0,
+    hw: 36,
+    rafId: 0,
+  });
 
   const activeIdx = TOP_NAV_ITEMS.findIndex((item) =>
     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
   );
   const targetIdx = hoveredIdx !== null ? hoveredIdx : activeIdx;
+  const isBubbleExpanded = hoveredIdx !== null;
 
   useEffect(() => {
     setDrawerOpen(false);
@@ -31,6 +108,12 @@ export function GlassNav() {
 
   useEffect(() => {
     const updateGlider = () => {
+      const bar = barRef.current;
+      if (bar) {
+        const w = bar.offsetWidth;
+        const h = bar.offsetHeight;
+        setBarSize((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
+      }
       const el = itemRefs.current[targetIdx];
       if (!el) {
         setGlider((g) => ({ ...g, visible: false }));
@@ -56,6 +139,93 @@ export function GlassNav() {
       window.removeEventListener("resize", updateGlider);
     };
   }, [targetIdx, pathname]);
+
+  // Localized elastic bubble bulge directly over the hovered nav word
+  useEffect(() => {
+    if (barSize.w <= 2 || barSize.h <= 2) return;
+    const anim = bubbleAnimRef.current;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const hoveredEl = hoveredIdx !== null ? itemRefs.current[hoveredIdx] : null;
+    const targetAmp = !prefersReduced && hoveredEl ? 1 : 0;
+    const targetCx = hoveredEl
+      ? hoveredEl.offsetLeft + hoveredEl.offsetWidth / 2
+      : anim.cx || barSize.w / 2;
+    const targetHw = hoveredEl ? hoveredEl.offsetWidth / 2 : anim.hw;
+
+    // When entering a word from resting state, anchor the bulge directly at that word
+    if (prevHoveredRef.current === null && hoveredIdx !== null && hoveredEl) {
+      anim.cx = targetCx;
+      anim.hw = targetHw;
+    }
+    prevHoveredRef.current = hoveredIdx;
+
+    const applyPath = (amp: number, cx: number, hw: number) => {
+      const d = buildBulgedPillPath(barSize.w, barSize.h, amp, cx, hw);
+      if (shellRef.current) {
+        shellRef.current.style.clipPath = `path('${d}')`;
+      }
+      if (borderPathRef.current) {
+        borderPathRef.current.setAttribute("d", d);
+      }
+    };
+
+    if (prefersReduced) {
+      anim.amp = 0;
+      anim.velAmp = 0;
+      applyPath(0, targetCx, targetHw);
+      return;
+    }
+
+    cancelAnimationFrame(anim.rafId);
+    let lastTime = performance.now();
+
+    const step = (now: number) => {
+      const dt = Math.min(0.032, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      // Subtle elastic spring for bulge amplitude
+      const stiffness = targetAmp > 0 ? 260 : 240;
+      const damping = targetAmp > 0 ? 22 : 24;
+      const force = (targetAmp - anim.amp) * stiffness;
+      anim.velAmp = (anim.velAmp + force * dt) * Math.exp(-damping * dt);
+      anim.amp += anim.velAmp * dt;
+      if (anim.amp < 0) {
+        anim.amp = 0;
+        if (anim.velAmp < 0) anim.velAmp = 0;
+      }
+
+      // Smooth glide of bulge center & width when moving between words
+      const glide = 1 - Math.exp(-16 * dt);
+      anim.cx += (targetCx - anim.cx) * glide;
+      anim.hw += (targetHw - anim.hw) * glide;
+
+      applyPath(anim.amp, anim.cx, anim.hw);
+
+      const settled =
+        Math.abs(targetAmp - anim.amp) < 0.002 &&
+        Math.abs(anim.velAmp) < 0.002 &&
+        Math.abs(targetCx - anim.cx) < 0.2 &&
+        Math.abs(targetHw - anim.hw) < 0.2;
+
+      if (settled) {
+        anim.amp = targetAmp;
+        anim.velAmp = 0;
+        anim.cx = targetCx;
+        anim.hw = targetHw;
+        applyPath(anim.amp, anim.cx, anim.hw);
+        anim.rafId = 0;
+        return;
+      }
+
+      anim.rafId = requestAnimationFrame(step);
+    };
+
+    anim.rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(anim.rafId);
+  }, [hoveredIdx, barSize.w, barSize.h]);
 
   return (
     <>
@@ -83,37 +253,78 @@ export function GlassNav() {
             if (sheenRef.current) sheenRef.current.style.opacity = "0";
           }}
           onMouseMove={(e) => {
-            if (!barRef.current || !sheenRef.current) return;
-            const rect = barRef.current.getBoundingClientRect();
+            const shell = shellRef.current;
+            if (!shell || !sheenRef.current) return;
+            const rect = shell.getBoundingClientRect();
             const x = e.clientX - rect.left - 72;
             sheenRef.current.style.transform = `translate3d(${x}px, -50%, 0)`;
             sheenRef.current.style.opacity = "1";
           }}
-          className="pointer-events-auto relative hidden items-center overflow-hidden rounded-full px-1.5 py-1.5 smoked-glass shadow-[0_8px_28px_rgba(0,0,0,0.4)] lg:flex lg:justify-self-center"
+          className="pointer-events-auto relative hidden items-center rounded-full px-1.5 py-1.5 lg:flex lg:justify-self-center"
         >
-          {/* Subtle glass glimmer */}
+          {/* Smoked-glass bubble shell (morphed locally over the hovered word only) */}
           <div
+            ref={shellRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-[#ffe082]/20 to-transparent glimmer-sweep"
-          />
+            className="pointer-events-none absolute overflow-hidden smoked-glass !border-0"
+            style={
+              barSize.w > 0 && barSize.h > 0
+                ? {
+                    top: -BUBBLE_PAD,
+                    bottom: -BUBBLE_PAD,
+                    left: -BUBBLE_PAD,
+                    right: -BUBBLE_PAD,
+                  }
+                : { inset: 0, borderRadius: "9999px" }
+            }
+          >
+            {/* Cursor sheen (DOM-ref driven, zero React re-renders) */}
+            <div
+              ref={sheenRef}
+              className="pointer-events-none absolute top-1/2 left-0 h-32 w-36 rounded-full opacity-0 transition-opacity duration-200 will-change-transform"
+              style={{
+                transform: "translate3d(-72px, -50%, 0)",
+                background:
+                  "radial-gradient(circle, rgba(255, 224, 130, 0.28) 0%, rgba(239, 170, 31, 0.16) 40%, transparent 72%)",
+              }}
+            />
+          </div>
 
-          {/* Cursor sheen (DOM-ref driven, zero React re-renders) */}
-          <div
-            ref={sheenRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-0 h-32 w-36 rounded-full opacity-0 transition-opacity duration-200 will-change-transform"
-            style={{
-              transform: "translate3d(-72px, -50%, 0)",
-              background:
-                "radial-gradient(circle, rgba(255, 224, 130, 0.28) 0%, rgba(239, 170, 31, 0.16) 40%, transparent 72%)",
-            }}
-          />
+          {/* Crisp silver-ish border tracing the localized bubble bulge */}
+          {barSize.w > 0 && barSize.h > 0 && (
+            <svg
+              aria-hidden="true"
+              width={barSize.w + BUBBLE_PAD * 2}
+              height={barSize.h + BUBBLE_PAD * 2}
+              viewBox={`0 0 ${barSize.w + BUBBLE_PAD * 2} ${barSize.h + BUBBLE_PAD * 2}`}
+              fill="none"
+              className="pointer-events-none absolute z-[2] overflow-visible"
+              style={{
+                top: -BUBBLE_PAD,
+                left: -BUBBLE_PAD,
+                filter: "drop-shadow(0 8px 20px rgba(0, 0, 0, 0.42))",
+              }}
+            >
+              <path
+                ref={borderPathRef}
+                stroke={
+                  isBubbleExpanded
+                    ? "rgba(255, 224, 130, 0.26)"
+                    : "rgba(255, 255, 255, 0.14)"
+                }
+                strokeWidth={1}
+                className="transition-[stroke] duration-300"
+              />
+            </svg>
+          )}
 
           {/* Crystal Glider Pill */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute top-1.5 bottom-1.5 left-0 rounded-full crystal-glider transition-[transform,width,opacity] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              hoveredIdx !== null ? "crystal-glider-hover" : ""
+            className={`pointer-events-none absolute left-0 z-[1] rounded-full crystal-glider transition-[transform,width,opacity,top,bottom] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isBubbleExpanded
+                ? "top-1 bottom-1 crystal-glider-hover"
+                : "top-1.5 bottom-1.5"
             }`}
             style={{
               transform: `translateX(${glider.left}px)`,
@@ -136,6 +347,10 @@ export function GlassNav() {
                   setHoveredIdx(i);
                   sound.playClick();
                 }}
+                onClick={() => {
+                  setHoveredIdx(null);
+                  if (sheenRef.current) sheenRef.current.style.opacity = "0";
+                }}
                 className={`relative z-10 flex items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 font-mono text-[10.5px] tracking-[0.18em] uppercase transition-colors duration-200 ${
                   isHovered
                     ? "text-[#ffe082]"
@@ -151,12 +366,6 @@ export function GlassNav() {
                 >
                   {item.label}
                 </span>
-                {isActive && (
-                  <span
-                    className="pointer-events-none absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#efaa1f]"
-                    style={{ boxShadow: "0 0 8px #ffe082" }}
-                  />
-                )}
               </TransitionLink>
             );
           })}
@@ -208,19 +417,14 @@ export function GlassNav() {
           onClick={() => setDrawerOpen(false)}
         />
         <aside
-          className={`absolute top-0 right-0 bottom-0 flex w-[84vw] max-w-sm flex-col justify-between p-6 smoked-glass transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`absolute top-0 right-0 bottom-0 flex w-[88vw] max-w-[410px] flex-row overflow-hidden smoked-glass !border-0 shadow-[-24px_0_72px_rgba(0,0,0,0.75),-2px_0_22px_rgba(239,170,31,0.18)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             drawerOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          {/* Left Gold Ribbon Accent */}
-          <div
-            aria-hidden="true"
-            className="absolute top-0 bottom-0 left-0 w-[2px]"
-            style={{
-              background:
-                "linear-gradient(180deg, transparent 0%, #efaa1f 35%, #ffe082 55%, #9e6508 85%, transparent 100%)",
-            }}
-          />
+          {/* Left-Side Crest Values Edge Rail */}
+          <DrawerCrestEdge active={drawerOpen} compact />
+
+          <div className="relative flex min-w-0 flex-1 flex-col justify-between overflow-y-auto p-6">
 
           <div className="flex items-center justify-between">
             <span className="meta text-[#ede8dd]/60">NAVIGATION</span>
@@ -283,6 +487,7 @@ export function GlassNav() {
 
           <div className="meta text-[10px] text-[#ede8dd]/45">
             A BROTHERHOOD THAT LASTS FOREVER · EST. 1993
+          </div>
           </div>
         </aside>
       </div>

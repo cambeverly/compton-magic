@@ -288,22 +288,17 @@ export function AcademyDayTimeline3D({
   };
 
   const clock = formatClockParts(fillProgress);
-  const slowCrawlY = -fillProgress * 32;
 
   return (
     <div
       ref={runwayRef}
       className="relative min-h-[185vh] w-full bg-[#f5f5f7] text-[#1d1d1f]"
     >
-      {/* Full-viewport sticky frame: A Day at the Academy (with slow crawl + clean white gap) + locked black Master Life Skills edge below */}
+      {/* Full-viewport sticky frame: A Day at the Academy (even top & bottom white spacing) + locked black edge below */}
       <div className="sticky top-0 flex min-h-screen w-full flex-col">
-        <div className="w-full bg-[#f5f5f7] px-6 pt-24 pb-12 md:px-10 md:pt-28 md:pb-16">
+        <div className="w-full bg-[#f5f5f7] px-6 pt-20 pb-[84px] md:px-10 md:pt-[88px] md:pb-[92px]">
           <div
             ref={stickyGroupRef}
-            style={{
-              transform: `translate3d(0, ${slowCrawlY}px, 0)`,
-              willChange: "transform",
-            }}
             className="mx-auto w-full max-w-6xl"
           >
         {/* Heading locked right above the black timeline box */}

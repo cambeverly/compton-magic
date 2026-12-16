@@ -29,9 +29,9 @@ const TIMELINE_STOPS = [
 
 const CHAPTER_BG_THEMES = [
   { bg: "rgba(13, 12, 10, 0.72)", accent: "#efaa1f", light: false }, // 1993 Obsidian + Gold
-  { bg: "rgba(36, 10, 12, 0.86)", accent: "#e5383b", light: false }, // 2002 Compton Crimson
-  { bg: "rgba(34, 23, 5, 0.86)", accent: "#ffca3a", light: false }, // 2018 Championship Bronze-Gold
-  { bg: "rgba(240, 233, 218, 0.96)", accent: "#c81e25", light: true }, // 2020 → Warm Chalk Bone Light
+  { bg: "rgba(248, 247, 244, 0.98)", accent: "#b8760b", light: true }, // 2002 Studio White + Gold
+  { bg: "rgba(28, 20, 7, 0.88)", accent: "#ffca3a", light: false }, // 2018 Championship Bronze-Gold
+  { bg: "rgba(243, 238, 226, 0.97)", accent: "#b8760b", light: true }, // 2020 → Warm Chalk Bone Light + Gold
   { bg: "rgba(14, 17, 22, 0.86)", accent: "#efaa1f", light: false }, // 2021–26' Midnight + Gold
 ];
 
@@ -452,7 +452,7 @@ export default function HistoryPage() {
                   >
                     <div>
                       <span
-                        className="meta font-semibold"
+                        className="meta block font-semibold"
                         style={{ color: theme.accent }}
                       >
                         CHAPTER {chapter.index} · {chapter.kicker}
@@ -489,7 +489,7 @@ export default function HistoryPage() {
                   </div>
 
                   <h2
-                    className={`font-display-caps mt-7 text-3xl md:text-5xl ${
+                    className={`font-display-caps mt-7 text-[clamp(1.85rem,3.1vw,2.85rem)] ${
                       isLight ? "text-[#0c0c0b]" : "text-[#f2ece0]"
                     }`}
                   >
@@ -535,7 +535,7 @@ export default function HistoryPage() {
                         }}
                         className={`group inline-flex items-center gap-3 rounded-full px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.15em] uppercase transition-all duration-300 ${
                           isLight
-                            ? "bg-[#0c0c0b] text-[#f2ece0] hover:bg-[#c81e25]"
+                            ? "bg-[#0c0c0b] text-[#f2ece0] hover:bg-[#efaa1f] hover:text-[#0c0c0b]"
                             : "bg-[#efaa1f] text-[#0c0c0b] hover:bg-[#ffe082]"
                         }`}
                       >
@@ -552,7 +552,13 @@ export default function HistoryPage() {
                     isReversed ? "lg:order-1" : "lg:order-2"
                   }`}
                 >
-                  <div className="chapter-photo-main group relative overflow-hidden rounded-3xl border border-white/15 bg-[#151513] shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
+                  <div
+                    className={`chapter-photo-main group relative overflow-hidden rounded-3xl border bg-[#151513] ${
+                      isLight
+                        ? "border-[#0c0c0b]/12 shadow-[0_24px_65px_rgba(12,12,11,0.18)]"
+                        : "border-white/15 shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
+                    }`}
+                  >
                     <div className="aspect-[16/11] w-full overflow-hidden bg-[#0c0c0b]">
                       <img
                         src={chapter.image}
@@ -576,12 +582,28 @@ export default function HistoryPage() {
                   </div>
 
                   {chapter.secondaryImage && (
-                    <div className="chapter-photo-sub mt-5 ml-auto w-[72%] overflow-hidden rounded-2xl border border-white/15 bg-[#151513] shadow-[0_18px_50px_rgba(0,0,0,0.65)] md:-mt-14 md:mr-6">
-                      <div className="aspect-[16/9] w-full overflow-hidden">
+                    <div
+                      className={`chapter-photo-sub mt-5 ml-auto w-[72%] overflow-hidden rounded-2xl border bg-[#0c0c0b] md:-mt-14 md:mr-6 ${
+                        isLight
+                          ? "border-[#0c0c0b]/12 shadow-[0_18px_48px_rgba(12,12,11,0.2)]"
+                          : "border-white/15 shadow-[0_18px_50px_rgba(0,0,0,0.65)]"
+                      }`}
+                    >
+                      <div
+                        className={`aspect-[16/9] w-full overflow-hidden ${
+                          chapter.secondaryImage.includes("stage-champs")
+                            ? "bg-black"
+                            : ""
+                        }`}
+                      >
                         <img
                           src={chapter.secondaryImage}
                           alt={`${chapter.title} archive detail`}
-                          className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                          className={`h-full w-full transition-transform duration-700 hover:scale-105 ${
+                            chapter.secondaryImage.includes("stage-champs")
+                              ? "object-contain"
+                              : "object-cover"
+                          }`}
                         />
                       </div>
                     </div>
@@ -675,7 +697,7 @@ export default function HistoryPage() {
             : "translate-y-0 opacity-100"
         }`}
       >
-        <div className="relative overflow-hidden rounded-full px-2 py-2 apple-glass">
+        <div className="relative overflow-hidden rounded-full px-2 py-2 smoked-glass shadow-[0_16px_42px_rgba(0,0,0,0.45)]">
           {/* Live gold progress underline */}
           <div
             aria-hidden="true"
@@ -693,7 +715,7 @@ export default function HistoryPage() {
                   className={`rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.16em] uppercase transition-all duration-300 ${
                     isActive
                       ? "crystal-glider text-white"
-                      : "text-[#ede8dd]/55 hover:text-[#ede8dd]"
+                      : "text-[#ede8dd]/70 hover:text-[#ede8dd]"
                   }`}
                 >
                   {stop.label}

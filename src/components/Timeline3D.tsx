@@ -50,7 +50,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     image: "/images/banners/adidas-hbe.jpg",
     eraTag: "CHAPTER 02 · GLOBAL STAGE",
     stat: "20+ YEARS · ADIDAS",
-    accent: "#e5383b",
+    accent: "#efaa1f",
   },
   {
     year: "2014",
@@ -67,7 +67,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     title: "CLASSIC MATCHUPS",
     note: "Iconic battles vs. Team Takeover & viral Double OT thrillers watched by millions of basketball fans worldwide.",
     chapterId: "era-03",
-    image: "/images/banners/magic-madness.jpg",
+    image: "/images/banners/adidas-vs-nike.png",
     eraTag: "CHAPTER 03 · SHOWSTOPPERS",
     stat: "MILLIONS OF VIEWS",
     accent: "#efaa1f",

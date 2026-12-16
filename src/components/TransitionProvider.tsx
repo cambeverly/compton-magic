@@ -557,7 +557,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
           <div className="mt-6 h-[2px] w-44 overflow-hidden rounded-full bg-white/12">
             <div
               ref={lineRef}
-              className="h-full w-full origin-left bg-gradient-to-r from-[#efaa1f] via-[#ffe082] to-[#d62828]"
+              className="h-full w-full origin-left bg-gradient-to-r from-[#9e6508] via-[#efaa1f] to-[#ffe082]"
             />
           </div>
         </div>

@@ -78,12 +78,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. LEGACY METRICS STRIP — DEEP OBSIDIAN WITH CRIMSON ACCENTS */}
+      {/* 3. LEGACY METRICS STRIP — DEEP OBSIDIAN WITH GOLD ACCENTS */}
       <section className="relative border-b border-white/10 bg-[#0c0c0b]/85 backdrop-blur-sm">
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-y divide-white/10 md:grid-cols-4 md:divide-x md:divide-y-0">
           {PROGRAM_STATS.map((stat) => (
             <div key={stat.label} className="px-6 py-10 md:px-8 md:py-12">
-              <div className="mb-3 h-[2px] w-7 bg-[#d62828]" />
+              <div className="mb-3 h-[2px] w-7 bg-[#efaa1f]" />
               <p className="font-display-caps text-5xl text-[#f2ece0] md:text-6xl">
                 <CountUp target={stat.value} suffix={stat.suffix} />
               </p>
@@ -99,8 +99,8 @@ export default function HomePage() {
       {/* 4. INTERACTIVE SCROLL-ANIMATED HISTORY EXPERIENCE — DYNAMIC COLOR-MORPHING STAGE */}
       <HomeHistoryScroll />
 
-      {/* 6. EXPLORE PORTALS — DEEP COMPTON CRIMSON-OBSIDIAN BAND */}
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#1a090b] py-24 md:py-32">
+      {/* 6. EXPLORE PORTALS — OBSIDIAN WITH LAYERED GOLD GRADIENT GLOW */}
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#110d06] py-24 md:py-32">
         <div
           aria-hidden="true"
           className="texture-noise pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-soft-light"
@@ -119,7 +119,7 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 70% 50% at 20% 10%, rgba(214,40,40,0.28) 0%, transparent 65%), radial-gradient(ellipse 55% 45% at 85% 85%, rgba(239,170,31,0.14) 0%, transparent 65%)",
+              "linear-gradient(135deg, rgba(255,224,130,0.08) 0%, rgba(17,13,6,0) 44%, rgba(158,101,8,0.18) 100%), radial-gradient(ellipse 72% 54% at 18% 12%, rgba(255,224,130,0.22) 0%, rgba(239,170,31,0.12) 38%, transparent 68%), radial-gradient(ellipse 62% 52% at 86% 86%, rgba(158,101,8,0.34) 0%, rgba(239,170,31,0.12) 45%, transparent 72%)",
           }}
         />
 
@@ -234,8 +234,8 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-6 border-b border-[#0c0c0b]/12 pb-8 md:flex-row md:items-end">
             <div>
               <div className="flex items-center gap-3">
-                <span className="h-[2px] w-7 bg-[#c81e25]" />
-                <p className="meta font-semibold text-[#c81e25]">
+                <span className="h-[2px] w-7 bg-[#b8760b]" />
+                <p className="meta font-semibold text-[#b8760b]">
                   03 · PROVEN AT EVERY LEVEL
                 </p>
               </div>
@@ -245,10 +245,10 @@ export default function HomePage() {
             </div>
             <TransitionLink
               href="/alumni"
-              className="inline-flex items-center gap-2 rounded-full bg-[#0c0c0b] px-6 py-3 font-mono text-xs tracking-[0.16em] text-[#f2ece0] uppercase transition-colors hover:bg-[#c81e25]"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#0c0c0b] px-6 py-3 font-mono text-xs tracking-[0.16em] text-[#f2ece0] uppercase transition-colors hover:bg-[#efaa1f] hover:text-[#0c0c0b]"
             >
               <span>EXPLORE FULL ARCHIVE</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#efaa1f]" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#efaa1f] transition-colors group-hover:text-[#0c0c0b]" />
             </TransitionLink>
           </div>
 
@@ -267,7 +267,7 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="p-4">
-                  <p className="meta text-[9.5px] font-semibold text-[#c81e25]">
+                  <p className="meta text-[9.5px] font-semibold text-[#b8760b]">
                     {player.team}
                   </p>
                   <h3 className="font-display-caps mt-1 text-lg text-[#0c0c0b]">

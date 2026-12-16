@@ -256,6 +256,38 @@
   animation-play-state: paused;
 }
 
+/* Vertical crest values rim marquee (bottom-to-top reading order drifts smoothly downward) */
+@keyframes crest-rail-scroll {
+  0% { transform: translate3d(0, -50%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.animate-crest-rail {
+  animation: crest-rail-scroll 66s linear infinite;
+  will-change: transform;
+}
+
+@keyframes crest-rim-glint-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(115vh);
+    opacity: 0;
+  }
+}
+
+.crest-rim-glint {
+  animation: crest-rim-glint-sweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Edge-faded marquee mask */
 .mask-fade-x {
   -webkit-mask-image: linear-gradient(
@@ -585,6 +617,8 @@ html.cm-custom-cursor [contenteditable] {
   .film-grain,
   .glimmer-sweep,
   .animate-marquee,
+  .animate-crest-rail,
+  .crest-rim-glint,
   .animate-ken-burns,
   .celestial-lettering-fill,
   .animate-celestial-orbit,
