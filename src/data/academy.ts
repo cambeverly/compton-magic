@@ -1,3 +1,5 @@
+import { r2Video } from "@/lib/media";
+
 export interface DailyScheduleBlock {
   step: string;
   time: string;
@@ -234,7 +236,7 @@ export const ACADEMY_REELS: AcademyReelItem[] = [
     tag: "LEADERSHIP",
     subtitle: "The Magic Boyz Academy standard & daily culture.",
     category: "lab",
-    src: "/academy/reels/coach-wilder.mp4",
+    src: r2Video("coach-wilder.mp4"),
     poster: "/academy/reels/coach-wilder.jpg",
   },
   {
@@ -243,7 +245,7 @@ export const ACADEMY_REELS: AcademyReelItem[] = [
     tag: "IN THEIR WORDS",
     subtitle: "Student-athletes on balancing academics, training & brotherhood.",
     category: "lab",
-    src: "/academy/reels/interviews.mp4",
+    src: r2Video("interviews.mp4"),
     poster: "/academy/reels/interviews.jpg",
   },
   {
@@ -252,7 +254,7 @@ export const ACADEMY_REELS: AcademyReelItem[] = [
     tag: "BEHIND THE SCENES",
     subtitle: "Inside opening day — classroom, gear drop & first reps.",
     category: "lab",
-    src: "/academy/reels/day1.mp4",
+    src: r2Video("day1.mp4"),
     poster: "/academy/reels/day1.jpg",
   },
   {
@@ -261,7 +263,7 @@ export const ACADEMY_REELS: AcademyReelItem[] = [
     tag: "SPORTS PERFORMANCE",
     subtitle: "Strength, explosiveness & vertical testing with trainer B Will.",
     category: "lab",
-    src: "/academy/reels/bwill.mp4",
+    src: r2Video("bwill.mp4"),
     poster: "/academy/reels/bwill.jpg",
   },
   {
@@ -270,7 +272,7 @@ export const ACADEMY_REELS: AcademyReelItem[] = [
     tag: "BIG 12 · WACO, TX",
     subtitle: "Inside Baylor Men's Basketball & championship facilities.",
     category: "visit",
-    src: "/academy/reels/baylor.mp4",
+    src: r2Video("baylor.mp4"),
     poster: "/academy/reels/baylor.jpg",
   },
   {
@@ -279,7 +281,7 @@ export const ACADEMY_REELS: AcademyReelItem[] = [
     tag: "BIG 12 · TUCSON, AZ",
     subtitle: "Experiencing McKale Center & Wildcat hoops culture.",
     category: "visit",
-    src: "/academy/reels/arizona.mp4",
+    src: r2Video("arizona.mp4"),
     poster: "/academy/reels/arizona.jpg",
   },
   {
@@ -288,7 +290,7 @@ export const ACADEMY_REELS: AcademyReelItem[] = [
     tag: "BIG 12 · HOUSTON, TX",
     subtitle: "Up close with one of college basketball's toughest cultures.",
     category: "visit",
-    src: "/academy/reels/houston.mp4",
+    src: r2Video("houston.mp4"),
     poster: "/academy/reels/houston.jpg",
   },
   {
@@ -297,7 +299,7 @@ export const ACADEMY_REELS: AcademyReelItem[] = [
     tag: "MOUNTAIN WEST · RENO, NV",
     subtitle: "On campus with Wolf Pack Basketball.",
     category: "visit",
-    src: "/academy/reels/nevada.mp4",
+    src: r2Video("nevada.mp4"),
     poster: "/academy/reels/nevada.jpg",
   },
 ];

@@ -1,0 +1,10 @@
+// Cloudflare Workers Static Assets config — deploys to the BEV Media Group account.
+{
+  "name": "compton-magic",
+  "account_id": "c27c0686e18c7e656101dd19bd2b716a",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

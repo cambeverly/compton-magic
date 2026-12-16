@@ -18,6 +18,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { sound } from "@/lib/sound";
+import { r2Video } from "@/lib/media";
 import {
   ACADEMY_TIMELINE_BLOCKS,
   AcademyDayTimeline3D,
@@ -333,7 +334,7 @@ export default function AcademyPage() {
               <div className="relative mx-auto max-w-sm overflow-hidden rounded-[2rem] apple-glass p-3 shadow-[0_32px_90px_rgba(0,0,0,0.65)] lg:ml-auto lg:mr-0">
                 <div className="relative aspect-[9/13] w-full overflow-hidden rounded-[1.4rem] bg-black">
                   <video
-                    src="/academy/reels/day1.mp4"
+                    src={r2Video("day1.mp4")}
                     poster="/academy/reels/day1.jpg"
                     autoPlay
                     loop

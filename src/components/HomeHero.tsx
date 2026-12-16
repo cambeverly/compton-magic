@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { TransitionLink } from "@/components/TransitionProvider";
 import { LiquidBrotherhood } from "@/components/LiquidBrotherhood";
+import { r2Video } from "@/lib/media";
 
 const clamp = (v: number, min: number, max: number) =>
   Math.max(min, Math.min(max, v));
@@ -107,7 +108,7 @@ export function HomeHero() {
             poster="/video/magic-sizzle-poster.jpg?v=2"
             className="h-full w-full object-cover brightness-[0.68] contrast-[1.08] saturate-[0.95]"
           >
-            <source src="/video/magic-sizzle.mp4?v=2" type="video/mp4" />
+            <source src={r2Video("magic-sizzle.mp4")} type="video/mp4" />
           </video>
         </div>
 

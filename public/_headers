@@ -1,0 +1,14 @@
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/academy/photos/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/academy/logos/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/academy/reels/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/video/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
