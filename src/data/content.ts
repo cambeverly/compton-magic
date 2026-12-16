@@ -61,7 +61,7 @@ export const PROGRAM_STATS = [
 ];
 
 export const VOLLEYBALL_URL =
-  process.env.NEXT_PUBLIC_VOLLEYBALL_URL || "http://localhost:3005";
+  process.env.NEXT_PUBLIC_VOLLEYBALL_URL || "https://magic-volleyball.bev-media-group.workers.dev/";
 
 export const NAV_ITEMS = [
   { label: "HOME", href: "/" },
